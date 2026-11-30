@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" width="400" height="100" role="img" aria-label="SHOTNOBYL">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Anton&amp;display=swap');
+    </style>
+    <filter id="markGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#e8e337" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Marca circular (reloj atómico miniatura) -->
+  <g transform="rotate(-7 34 50)">
+    <circle cx="34" cy="50" r="32" fill="#111014" stroke="#e8e337" stroke-width="2"/>
+    <circle cx="34" cy="50" r="26" fill="none" stroke="rgba(232,227,55,0.2)" stroke-width="1"/>
+    <!-- Icono de radiación -->
+    <g transform="translate(13 29) scale(0.625)" fill="#e8e337">
+      <circle cx="32" cy="32" r="7"/>
+      <path d="M32 37 18.4 56.8A27 27 0 0 0 45.6 56.8Z"/>
+      <path d="M27.5 27.9 7.1 19.4A27 27 0 0 0 7.1 45.4Z"/>
+      <path d="M36.5 27.9 56.9 19.4A27 27 0 0 1 56.9 45.4Z"/>
+    </g>
+  </g>
+
+  <!-- Sombra del texto (profundidad) -->
+  <text x="86" y="78" font-family="Anton, Impact, sans-serif" font-size="62" fill="#000000" letter-spacing="0.005em" text-anchor="start">SHOTNOBYL</text>
+  <text x="93" y="85" font-family="Anton, Impact, sans-serif" font-size="62" fill="#e8e337" letter-spacing="0.005em" text-anchor="start" opacity="0.32">SHOTNOBYL</text>
+  <text x="90" y="82" font-family="Anton, Impact, sans-serif" font-size="62" fill="#df154b" letter-spacing="0.005em" text-anchor="start" opacity="0.72">SHOTNOBYL</text>
+  <!-- Texto principal -->
+  <text x="83" y="75" font-family="Anton, Impact, sans-serif" font-size="62" fill="#f2ebd8" letter-spacing="0.005em" text-anchor="start">SHOTNOBYL</text>
+</svg>

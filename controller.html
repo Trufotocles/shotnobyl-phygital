@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#111014">
+  <meta name="description" content="SHOTNOBYL — Controlador móvil multijugador phygital.">
+  <title>SHOTNOBYL · CONTROL DE MESA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Share+Tech+Mono&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=20261130y">
+  <link rel="stylesheet" href="/css/phygital.css?v=20261130zzzzz">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111014'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23e8e337'/%3E%3Cg fill='%23e8e337'%3E%3Cpath d='M32 34 20 52a20 20 0 0 0 24 0z'/%3E%3Cpath d='M30 29 10 21a20 20 0 0 0 0 22z'/%3E%3Cpath d='M34 29 54 21a20 20 0 0 1 0 22z'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try { if (localStorage.getItem('shotnobyl_activado') === 'true') document.documentElement.classList.add('is-activated'); } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-state="idle">
+
+  <!-- Muro de activación -->
+  <div id="activationWall" class="activation-wall" hidden>
+    <div class="activation-wall__box">
+      <span class="activation-wall__kicker">PROTOCOLO DE ACTIVACIÓN</span>
+      <h2 class="activation-wall__title">SHOTNOBYL</h2>
+      <p class="activation-wall__lead">Ingresa el código de tu caja para activar el sistema.</p>
+      <div class="activation-wall__form">
+        <input type="text" id="activationCode" class="activation-wall__input" placeholder="STN-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="20">
+        <button type="button" class="btn btn--start activation-wall__btn" id="activationBtn"><span class="btn__main">ACTIVAR</span></button>
+      </div>
+      <p class="activation-wall__error" id="activationError" hidden></p>
+    </div>
+  </div>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-radiation" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="7" fill="currentColor"/>
+        <path fill="currentColor" d="M32 37 18.4 56.8A27 27 0 0 0 45.6 56.8Z"/>
+        <path fill="currentColor" d="M27.5 27.9 7.1 19.4A27 27 0 0 0 7.1 45.4Z"/>
+        <path fill="currentColor" d="M36.5 27.9 56.9 19.4A27 27 0 0 1 56.9 45.4Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="bg-stack" aria-hidden="true">
+    <div class="bg-stack__photo bg-stack__photo--morado"></div>
+    <div class="bg-stack__photo bg-stack__photo--verde"></div>
+    <div class="bg-stack__noise"></div>
+    <div class="bg-stack__scan"></div>
+    <div class="bg-stack__vignette"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="masthead">
+      <a class="brand" href="#" aria-label="SHOTNOBYL">
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-radiation"></use></svg></span>
+        <span class="brand__text">
+          <span class="logo" data-text="SHOTNOBYL">SHOTNOBYL</span>
+          <span class="tagline">CONTROL DE MESA · PHYGITAL</span>
+        </span>
+      </a>
+      <div class="masthead__side">
+        <span class="brand__age" id="connectionLabel">CONECTADO</span>
+        <span class="brand__age" id="roomLabel">SALA ----</span>
+        <button type="button" id="leaveBtn" class="btn btn--ghost" style="min-height:28px;padding:4px 10px;font-size:11px;">SALIR</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout" id="main">
+
+    <!-- Pantalla de entrada -->
+    <div id="joinScreen" class="join-screen">
+      <div class="panel panel--paper" style="max-width:420px;margin:40px auto;padding:24px;">
+        <div class="section-heading"><span class="section-heading__kicker">MÓDULO PHYGITAL</span><h2>ENTRAR A LA MESA</h2></div>
+        <form id="joinForm" autocomplete="off" style="display:grid;gap:12px;margin-top:16px;">
+          <label class="ctl-field"><span>TU NOMBRE</span><input id="nameInput" type="text" maxlength="16" placeholder="JUGADOR" autocomplete="off" spellcheck="false" style="width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line-strong);background:#0b0a0d;color:var(--paper);font-family:var(--font-mono);font-size:16px;"></label>
+          <label class="ctl-field"><span>CÓDIGO DE SALA</span><input id="roomInput" type="text" maxlength="4" placeholder="----" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" style="width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line-strong);background:#0b0a0d;color:var(--paper);font-family:var(--font-mono);font-size:24px;text-align:center;letter-spacing:0.3em;text-transform:uppercase;"></label>
+          <button type="submit" class="btn btn--start" id="joinBtn"><span class="btn__main">ENTRAR</span></button>
+        </form>
+        <p id="joinError" class="activation-wall__error" hidden></p>
+        <p id="joinStatus" style="color:var(--acid);font-family:var(--font-mono);font-size:10px;text-align:center;margin-top:8px;" hidden>CONECTANDO...</p>
+      </div>
+    </div>
+
+    <!-- Pantalla de juego (igual que V1) -->
+    <div id="playScreen" hidden>
+      <section class="panel panel--perinola" aria-labelledby="perinolaTitle">
+        <span class="tape tape--tl" aria-hidden="true"></span>
+        <div class="panel__bar">
+          <div class="panel__title">
+            <span class="module-num">MÓDULO 01</span>
+            <h2 id="perinolaTitle">RELOJ ATÓMICO</h2>
+          </div>
+          <div class="status-chip" id="perinolaStatus" data-status="idle"><i aria-hidden="true"></i><span>EN ESPERA</span></div>
+        </div>
+        <div class="perinola-grid">
+          <div class="wheel-stage">
+            <div class="wheel-meta"><span>TIEMPO ALEATORIO</span><b>15—25 SEG</b><span class="wheel-meta__stamp">CLASIFICADO</span></div>
+            <div class="wheel-wrap" id="wheelWrap">
+              <svg class="timer-ring" viewBox="0 0 400 400" aria-hidden="true">
+                <circle class="timer-ring__track" cx="200" cy="200" r="191"></circle>
+                <circle class="timer-ring__fill" id="timerRing" cx="200" cy="200" r="191" pathLength="100"></circle>
+                <circle class="timer-ring__dash" cx="200" cy="200" r="184"></circle>
+              </svg>
+              <div class="wheel-pointer" aria-hidden="true"><span class="wheel-pointer__tri"></span></div>
+              <div class="wheel" id="wheel">
+                <svg id="wheelSvg" viewBox="0 0 400 400" role="img" aria-label="Reloj atómico de seis caras">
+                  <defs><radialGradient id="hubGlow" cx="50%" cy="42%" r="62%"><stop offset="0%" stop-color="#3a3b40"/><stop offset="72%" stop-color="#161519"/><stop offset="100%" stop-color="#08080a"/></radialGradient></defs>
+                  <g id="wheelRotator"></g>
+                </svg>
+                <button type="button" class="wheel-hub" id="hubBtn" aria-label="Girar el reloj atómico">
+                  <span class="wheel-hub__ring" aria-hidden="true"></span>
+                  <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-radiation"></use></svg>
+                  <span class="wheel-hub__txt" id="hubText" aria-hidden="true">GIRA</span>
+                </button>
+              </div>
+              <div class="wheel-bolts" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="card-stage" id="cardStage" data-state="idle">
+            <div class="card-stage__head">
+              <span class="card-stage__kicker">CARTA DE PATRÓN</span>
+              <span class="card-stage__num" id="cardNum">— / 28</span>
+            </div>
+            <div class="card-frame">
+              <img id="patternCard" src="assets/cartas/carta_reverso.webp" width="533" height="800" alt="Reverso de la carta de patrón.">
+            </div>
+            <div class="card-stage__status" id="cardStatus">ESPERANDO GIRO</div>
+          </div>
+          <div class="reel-stage" id="reelStage" hidden>
+            <div class="reel" id="reel">
+              <div class="reel__row">
+                <div class="reel__window"><div class="reel__strip" id="reelStrip"></div><span class="reel__pointer" aria-hidden="true"></span></div>
+                <button type="button" class="reel-hub" id="reelStopBtn" aria-label="Detener el reloj atómico"><span class="reel-hub__ring" aria-hidden="true"></span><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-radiation"></use></svg><span class="reel-hub__txt">PARA</span></button>
+              </div>
+              <div class="reel__timer"><span class="reel__timer-fill" id="reelTimerFill"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel--reactor" aria-labelledby="reactorTitle">
+        <div class="panel__bar">
+          <div class="panel__title"><span class="module-num">MÓDULO 02</span><h2 id="reactorTitle">MEDIDOR DE RADIACIÓN</h2></div>
+          <div class="status-chip status-chip--reactor" id="reactorStatus" data-status="stable"><i aria-hidden="true"></i><span>ESTABLE</span></div>
+        </div>
+        <p class="reactor-note">¡Si el medidor toca el extremo rojo, el reactor explota! Si toca el verde, el equipo gana.</p>
+        <div class="reactor-body">
+          <div class="track-wrap">
+            <div class="track-head"><span>EXPLOSIÓN</span><span class="track-head__center">NIVEL DEL REACTOR</span><span>VICTORIA</span></div>
+            <div class="track" id="reactorTrack" role="meter" aria-label="Nivel del reactor" aria-valuemin="0" aria-valuemax="8" aria-valuenow="4" aria-valuetext="Zona neutra">
+              <div class="track__cells"></div>
+              <div class="track__spot" id="trackSpot" aria-hidden="true"><span class="track__spot-pin"></span><span class="track__spot-text">04</span></div>
+            </div>
+            <div class="track-foot"><span class="track-foot__red">−4</span><span>CASILLA CENTRAL · INICIO</span><span class="track-foot__green">+4</span></div>
+          </div>
+          <div class="core-display">
+            <div class="core-orb" id="coreOrb" data-level="4">
+              <span class="core-orb__flare"></span>
+              <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-radiation"></use></svg>
+              <span class="core-orb__sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="core-stats">
+              <div class="stat"><span class="stat__label">TEMPERATURA</span><span class="stat__value"><b id="tempValue">350</b><em>°C</em></span><span class="stat__bar"><i id="tempBar"></i></span></div>
+              <div class="stat"><span class="stat__label">RADIACIÓN</span><span class="stat__value"><b id="radValue">12.0</b><em>R/h</em></span><span class="stat__bar"><i id="radBar"></i></span></div>
+              <div class="stat stat--level"><span class="stat__label">ZONA</span><strong id="levelName">ZONA NEUTRA</strong><span class="stat__ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            </div>
+          </div>
+          <div class="scanline-note" id="scanlineNote" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </section>
+
+      <section class="turn-summary" aria-label="Resumen de la partida">
+        <div class="readout readout--mini" id="readout">
+          <span class="readout__label">TIEMPO DE REACCIÓN</span>
+          <span class="readout__digits" id="timeDisplay">??</span>
+          <span class="readout__sub" id="timeSub">CLASIFICADO</span>
+        </div>
+        <div class="turn-summary__log">
+          <span class="turn-summary__kicker">REGISTRO / ÚLTIMOS TURNOS</span>
+          <div class="log-summary">
+            <div><span>ACIERTOS</span><strong id="sumWins">0</strong></div>
+            <div><span>FALLOS</span><strong id="sumFails">0</strong></div>
+          </div>
+        </div>
+        <div class="turn-summary__reset">
+          <button type="button" class="reset-orb" id="resetBtn2" aria-label="Reinicio de reactor">
+            <span class="reset-orb__ring" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-reset"></use></svg>
+          </button>
+          <span class="reset-orb__caption">REINICIO DE REACTOR</span>
+        </div>
+      </section>
+
+      <div class="perinola-side">
+        <div class="result-card" id="resultCard" hidden>
+          <div class="result-card__stamp" id="resultStamp">FALLO</div>
+          <div class="result-card__body">
+            <div class="result-card__face"><img id="resultFaceImg" src="assets/caras/cara_1_sq.png" alt=""></div>
+            <div class="result-card__text">
+              <span class="result-card__kicker" id="resultKicker">RELOJ ATÓMICO DETENIDO</span>
+              <strong id="resultTitle">TODOS</strong>
+              <p id="resultDesc">Todos beben un shot. El medidor retrocede una casilla.</p>
+            </div>
+          </div>
+          <div class="result-card__foot">
+            <span id="resultTime">T = 00.0 S</span>
+            <span id="resultDelta">NÚCLEO −1</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="info-grid" aria-label="Protocolo, caras y registro">
+        <article class="panel panel--paper protocol-card">
+          <span class="paper-clip" aria-hidden="true"></span>
+          <div class="section-heading"><span class="section-heading__kicker">EL PROTOCOLO / CARA A CARA</span><h2>6 CARAS · 6 CONSECUENCIAS</h2></div>
+          <p class="protocol-card__intro">El reloj atómico decide quién bebe. Cada cara tiene la misma probabilidad: <b>16,66&nbsp;%</b>.</p>
+          <ul class="faces-list">
+            <li class="face-row"><img src="assets/caras/cara_1_sq.png" alt="Cara 1"><div><strong>TÚ</strong><span>El líder bebe un shot.</span></div><em>1 / 6</em></li>
+            <li class="face-row"><img src="assets/caras/cara_2_sq.png" alt="Cara 2"><div><strong>A TU IZQUIERDA Y DERECHA</strong><span>Los jugadores adyacentes beben.</span></div><em>1 / 6</em></li>
+            <li class="face-row"><img src="assets/caras/cara_3_sq.png" alt="Cara 3"><div><strong>TÚ Y OTRO QUE ELIJAS</strong><span>Dos tragos, una decisión.</span></div><em>1 / 6</em></li>
+            <li class="face-row"><img src="assets/caras/cara_4_sq.png" alt="Cara 4"><div><strong>QUIEN TÚ ELIJAS</strong><span>Señala y reparte el shot.</span></div><em>1 / 6</em></li>
+            <li class="face-row"><img src="assets/caras/cara_5_sq.png" alt="Cara 5"><div><strong>TODOS</strong><span>La mesa entera bebe.</span></div><em>1 / 6</em></li>
+            <li class="face-row"><img src="assets/caras/cara_6_sq.png" alt="Cara 6"><div><strong>NADIE</strong><span>Silencio. Esta vez se salvan.</span></div><em>1 / 6</em></li>
+          </ul>
+        </article>
+        <article class="panel panel--notes notes-card">
+          <span class="paper-clip" aria-hidden="true"></span>
+          <div class="section-heading"><span class="section-heading__kicker">NOTAS DE CAMPO</span><h2>PROCEDIMIENTO DE ESTABILIZACIÓN</h2></div>
+          <ol class="notes-list">
+            <li><b>01.</b> Reparte los cubos entre los jugadores.</li>
+            <li><b>02.</b> Gira el reloj atómico y revela el patrón.</li>
+            <li><b>03.</b> Arma el patrón antes de que el tiempo se agote.</li>
+            <li><b>04.</b> Detén el reloj atómico y confirma si el patrón quedó armado o fallido.</li>
+            <li><b>05.</b> Evita que el reactor explote.</li>
+          </ol>
+          <div class="notes-cubes" aria-hidden="true"><img src="assets/cubos/tira_patrones.svg" alt=""></div>
+        </article>
+        <article class="panel panel--notes log-card" aria-label="Registro de turnos">
+          <div class="section-heading"><span class="section-heading__kicker">REGISTRO DE TURNOS</span><h2>BITÁCORA DEL REACTOR</h2></div>
+          <div class="log-list" id="logList"><p class="log-empty" id="logEmpty">Sin turnos registrados.<br>Gira el reloj atómico para abrir el registro.</p></div>
+          <div class="log-summary">
+            <div><span>ACIERTOS</span><strong id="logWins">0</strong></div>
+            <div><span>FALLOS</span><strong id="logFails">0</strong></div>
+            <div><span>TURNO</span><strong id="logTurn">1</strong></div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- Pantalla de entrada (oculta después de entrar) -->
+    <div id="joinScreen" style="display:none;">
+      <div class="panel panel--paper" style="max-width:420px;margin:40px auto;padding:24px;">
+        <div class="section-heading"><span class="section-heading__kicker">MÓDULO PHYGITAL</span><h2>ENTRAR A LA MESA</h2></div>
+        <form id="joinForm" autocomplete="off" style="display:grid;gap:12px;margin-top:16px;">
+          <label><span>TU NOMBRE</span><input id="nameInput" type="text" maxlength="16" placeholder="JUGADOR" style="width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line-strong);background:#0b0a0d;color:var(--paper);font-family:var(--font-mono);font-size:16px;"></label>
+          <label><span>CÓDIGO DE SALA</span><input id="roomInput" type="text" maxlength="4" placeholder="----" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" style="width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line-strong);background:#0b0a0d;color:var(--paper);font-family:var(--font-mono);font-size:24px;text-align:center;letter-spacing:0.3em;text-transform:uppercase;"></label>
+          <button type="submit" class="btn btn--start" id="joinBtn"><span class="btn__main">ENTRAR</span></button>
+        </form>
+        <p id="joinError" style="color:var(--red);font-family:var(--font-mono);font-size:10px;text-align:center;margin-top:8px;" hidden></p>
+        <p id="joinStatus" style="color:var(--acid);font-family:var(--font-mono);font-size:10px;text-align:center;margin-top:8px;" hidden>CONECTANDO...</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Pantalla de lista de espera -->
+  <section class="ctl-wait" id="waitingScreen" hidden aria-label="Lista de espera">
+    <div class="ctl-wait__card">
+      <span class="modal__kicker">MÓDULO PHYGITAL · EN COLA</span>
+      <h2>EN ESPERA</h2>
+      <p class="ctl-wait__note" id="waitingNote">ESPERANDO A QUE TERMINE EL TURNO</p>
+      <div class="ctl-wait__stat">TURNO <b id="waitingTurn">00</b></div>
+      <div class="ctl-wait__stat">POSICIÓN <b id="waitingPosition">1</b> DE <b id="waitingCount">1</b></div>
+      <p class="ctl-wait__hint">TE LLAMAREMOS AUTOMÁTICAMENTE CUANDO HAYA UNA PLAZA.</p>
+      <button type="button" class="phy-btn phy-btn--tiny" id="waitingLeaveBtn">SALIR DE LA SALA</button>
+    </div>
+  </section>
+
+  <!-- Aviso: la sesión pasó a ser el host -->
+  <div class="ctl-host-granted" id="hostGranted" hidden role="dialog" aria-modal="true" aria-label="Ahora sos el host">
+    <div class="ctl-host-granted__card">
+      <span class="modal__kicker">MÓDULO PHYGITAL · HOST</span>
+      <h2>AHORA SOS EL HOST</h2>
+      <p>La pantalla principal pasó a tu sesión. Abrila en este dispositivo o copiá el enlace en la TV.</p>
+      <code id="hostGrantedLink"></code>
+      <div class="ctl-host-granted__actions">
+        <button type="button" class="phy-btn phy-btn--primary" id="hostOpenBtn">ABRIR PANTALLA HOST</button>
+        <button type="button" class="phy-btn" id="hostGrantedClose">DESPUÉS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vista de armado (overlay, solo durante el giro) -->
+  <section class="ctl-build" id="buildScreen" aria-label="Mesa de armado" hidden>
+    <header class="ctl-build__head">
+      <span class="ctl-room">SALA <b id="buildRoomLabel">----</b></span>
+      <span class="ctl-phase" id="buildPhaseChip" data-phase="building">ARMANDO</span>
+      <span class="ctl-you" id="buildYouLabel">—</span>
+    </header>
+    <div class="ctl-build__card">
+      <img id="buildCardImg" src="/assets/cartas/carta_reverso.webp" alt="Carta de patrón a replicar">
+      <span id="buildCardNum">— / 28</span>
+    </div>
+    <div class="ctl-build__clock">
+      <span class="ctl-timer__label">RELOJ ATÓMICO</span>
+      <div class="ctl-build__spinner" aria-hidden="true">
+        <img id="buildSpinnerImg" src="/assets/caras/cara_1_sq.png" alt="">
+      </div>
+      <em id="buildTimerSub">TIEMPO OCULTO</em>
+    </div>
+    <div class="ctl-build__board">
+      <span class="ctl-board__badge">ARRASTRA UN CUBO</span>
+      <canvas id="buildBoard"></canvas>
+    </div>
+    <div class="ctl-build__foot">
+      <div class="ctl-reactor ctl-reactor--build" id="buildReactorBox" aria-label="Estado del reactor">
+        <span class="ctl-reactor__label">REACTOR</span>
+        <span class="ctl-reactor__dot" id="buildReactorDot"></span>
+        <strong id="buildReactorLevel">04</strong>
+        <em id="buildReactorZone">ZONA NEUTRA</em>
+        <span class="ctl-reactor__bar"><i id="buildReactorBar"></i></span>
+        <div class="ctl-reactor__track" id="buildReactorTrack"></div>
+        <div class="ctl-reactor__extra">
+          <span>TEMP <b id="buildReactorTemp">350</b>°C</span>
+          <span>RAD <b id="buildReactorRad">12.0</b> R/h</span>
+        </div>
+      </div>
+      <button type="button" class="phy-btn phy-btn--danger" id="buildStopBtn" hidden>
+        <span class="phy-btn__main">PARA</span>
+      </button>
+    </div>
+  </section>
+
+
+  <!-- Hoja de resolución (solo líder) -->
+  <div class="ctl-resolve" id="resolveSheet" hidden role="dialog" aria-modal="true" aria-label="Reportar el patrón">
+    <div class="ctl-resolve__card">
+      <img id="resolveCardImg" src="/assets/cartas/carta_reverso.webp" alt="Carta de patrón de esta ronda">
+      <span id="resolveCardNum">— / 28</span>
+    </div>
+    <div class="ctl-resolve__actions">
+      <p class="ctl-resolve__lead">¿QUEDÓ EL PATRÓN ARMADO?</p>
+      <button type="button" class="phy-btn phy-btn--success" id="resolveArmed">
+        <span class="phy-btn__main">ARMADO</span>
+      </button>
+      <button type="button" class="phy-btn phy-btn--danger" id="resolveFailed">
+        <span class="phy-btn__main">FALLIDO</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Pop-up de consecuencia (mismo visual que el Jugador 1) -->
+  <div class="result-pop" id="resultPop" hidden aria-live="polite">
+    <div class="result-card result-card--pop" id="resultPopCard">
+      <div class="result-card__stamp" data-pop="stamp">EXITO</div>
+      <div class="result-card__body">
+        <div class="result-card__face">
+          <img data-pop="face" src="assets/caras/cara_6_sq.png" alt="">
+        </div>
+        <div class="result-card__text">
+          <span class="result-card__kicker" data-pop="kicker">RELOJ ATOMICO DETENIDO</span>
+          <strong data-pop="title">PATRON ARMADO</strong>
+          <p data-pop="desc">Nadie bebe. Medidor +1.</p>
+        </div>
+      </div>
+      <div class="result-card__foot">
+        <span data-pop="time">T = 0.0 S</span>
+        <span data-pop="delta">NUCLEO +1</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reel-stage"  <div class="reel-stage" id="reelStage" hidden>
+    <div class="reel" id="reel">
+      <div class="reel__row">
+        <div class="reel__window"><div class="reel__strip" id="reelStrip"></div><span class="reel__pointer" aria-hidden="true"></span></div>
+      </div>
+      <div class="reel__timer"><span class="reel__timer-fill" id="reelTimerFill"></span></div>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/config.js?v=20261024u"></script>
+  <script src="js/perinola.js?v=20261024u"></script>
+  <script src="/js/phygital/board.js?v=20261130l"></script>
+  <script src="/js/phygital/controller.js?v=20261130f"></script>
+</body>
+</html>

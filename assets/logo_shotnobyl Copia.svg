@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 400 100"
+   width="400"
+   height="100"
+   role="img"
+   aria-label="SHOTNOBYL"
+   version="1.1"
+   id="svg9"
+   sodipodi:docname="logo_shotnobyl Copia.svg"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview9"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="2.27375"
+     inkscape:cx="172.84222"
+     inkscape:cy="80.263881"
+     inkscape:window-width="1920"
+     inkscape:window-height="1111"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg9" />
+  <defs
+     id="defs1">
+    <style
+       id="style1">
+      @import url('https://fonts.googleapis.com/css2?family=Anton&amp;display=swap');
+    </style>
+    <filter
+       id="markGlow"
+       x="-50%"
+       y="-50%"
+       width="200%"
+       height="200%">
+      <feDropShadow
+         dx="0"
+         dy="0"
+         stdDeviation="3"
+         flood-color="#e8e337"
+         flood-opacity="0.25" />
+    </filter>
+  </defs>
+  <!-- Marca circular (reloj atómico miniatura) -->
+  <circle
+     cx="27.653103"
+     cy="53.770866"
+     r="32"
+     fill="#111014"
+     stroke="#e8e337"
+     stroke-width="2"
+     id="circle1"
+     style="fill:none;stroke:#000000"
+     transform="rotate(-7)" />
+  <circle
+     cx="27.653103"
+     cy="53.770866"
+     r="26"
+     fill="none"
+     stroke="rgba(232,227,55,0.2)"
+     stroke-width="1"
+     id="circle2"
+     style="fill:none;stroke:#000000"
+     transform="rotate(-7)" />
+  <path
+     id="circle3"
+     style="fill:none;stroke:#000000;stroke-width:0.625"
+     d="M 42.216331 44.895537 L 30.0216 49.978511 A 4.375 4.375 0 0 0 26.652243 48.395937 A 4.375 4.375 0 0 0 23.286153 49.976007 L 11.089837 44.895137 A 16.875 16.875 0 0 0 11.089924 61.145179 L 22.518513 51.339887 A 4.375 4.375 0 0 0 22.277925 52.770448 A 4.375 4.375 0 0 0 25.844837 57.071187 L 18.153179 68.270019 A 16.875 16.875 0 0 0 35.152765 68.271445 L 27.460441 57.070811 A 4.375 4.375 0 0 0 31.028693 52.770493 A 4.375 4.375 0 0 0 30.788654 51.343887 L 42.216419 61.145579 A 16.875 16.875 0 0 0 42.216331 44.895537 z "
+     transform="rotate(-7.0000001)" />
+  <!-- Sombra del texto (profundidad) -->
+  <!-- Texto principal -->
+  <text
+     x="75.523361"
+     y="74.506348"
+     font-family="Anton, Impact, sans-serif"
+     font-size="62px"
+     fill="#f2ebd8"
+     letter-spacing="0.005em"
+     text-anchor="start"
+     id="text9"
+     style="stroke:#000000;fill:none">SHOTNOBYL</text>
+</svg>
