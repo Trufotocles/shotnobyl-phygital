@@ -236,6 +236,8 @@
         const id = this.heldCubeId;
         const raw = this.lastPoint || { x: 0.5, y: 0.5 };
         const point = this.snapPoint(raw.x, raw.y, id);
+        this.display.set(id, { x: point.x, y: point.y });
+        this.targets.set(id, { x: point.x, y: point.y });
         this.clearHeld();
         this.onRelease(id, point.x, point.y);
       }
@@ -272,6 +274,10 @@
       if (!this.heldCubeId) return false;
       const cubeId = this.heldCubeId;
       const point = this.lastPoint;
+      if (point) {
+        this.display.set(cubeId, { x: point.x, y: point.y });
+        this.targets.set(cubeId, { x: point.x, y: point.y });
+      }
       this.clearHeld();
       this.onRelease(cubeId, point && point.x, point && point.y);
       return true;
@@ -371,6 +377,9 @@
       const point = this.snapPoint(raw.x, raw.y, cubeId);
       this.lastPoint = { x: point.x, y: point.y };
       this.display.set(cubeId, { x: point.x, y: point.y });
+      // Fija target local al soltar: evita que interpolate() lo anime
+      // hacia la posicion vieja (bandeja) mientras llega el estado del server.
+      this.targets.set(cubeId, { x: point.x, y: point.y });
       this.onMove(cubeId, point.x, point.y);
       this.clearHeld();
       this.onRelease(cubeId, point.x, point.y);
