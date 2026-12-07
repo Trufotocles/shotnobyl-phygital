@@ -392,7 +392,10 @@ function createServer(options = {}) {
       const cubeId = String((payload && payload.cubeId) || "");
       if (!room.grab(socket.data.playerId, cubeId)) return reply({ ok: false, error: "cube_unavailable" });
       const snap = room.snapshot();
-      io.to(room.id).emit("cube:grabbed", {
+      /* Sin eco al emisor: el cliente ya conoce su propia posición y la
+         confirma con el ack. Evita que un cube:moved rezagado tire el cubo
+         de vuelta mientras llega la confirmación del release. */
+      socket.to(room.id).emit("cube:grabbed", {
         roomId: room.id, cubeId, playerId: socket.data.playerId, state: snap
       });
       reply({ ok: true, state: snap });
@@ -411,7 +414,7 @@ function createServer(options = {}) {
         return; // colisión: sin aviso, el cubo conserva su posición válida
       }
       const cube = room.getCube(cubeId);
-      io.to(room.id).emit("cube:moved", {
+      socket.to(room.id).emit("cube:moved", {
         roomId: room.id, cubeId, playerId: socket.data.playerId, x: cube.x, y: cube.y
       });
       if (reply) reply({ ok: true });
@@ -428,7 +431,7 @@ function createServer(options = {}) {
       }
       const cube = room.getCube(cubeId);
       const snap = room.snapshot();
-      io.to(room.id).emit("cube:released", {
+      socket.to(room.id).emit("cube:released", {
         roomId: room.id, cubeId, playerId: socket.data.playerId, x: cube.x, y: cube.y, state: snap
       });
       reply({ ok: true, state: snap });

@@ -80,8 +80,15 @@
     });
 
     function free(px, py) {
+      // Separación mínima: respeta al servidor (distancia circular) y además
+      // la huella visual del cubo (ancho/alto en píxeles), para que no se
+      // superpongan aunque el canvas no sea cuadrado.
+      const gapX = Math.max(GRID_SNAP.minGap, (options.cubeSize || 0) / (options.width || 1));
+      const gapY = Math.max(GRID_SNAP.minGap, (options.cubeSize || 0) / (options.height || 1));
       return others.every(function (other) {
-        return Math.hypot(other.x - px, other.y - py) >= GRID_SNAP.minGap;
+        const dx = Math.abs(other.x - px);
+        const dy = Math.abs(other.y - py);
+        return !(dx < gapX && dy < gapY);
       });
     }
 
@@ -102,7 +109,9 @@
         if (d < bestDist) { bestDist = d; best = { x: cx, y: cy }; }
       }
     }
-    return best || { x: baseX, y: baseY };
+    // Sin hueco libre cerca: mantener la posición actual (nunca saltar a un
+    // punto ocupado, que produciría superposición visual).
+    return best || (options.current || { x: x, y: y });
   }
   /* FIN BLOQUE SNAP */
 
@@ -310,7 +319,8 @@
         cubeSize: this.cubeSize(),
         cubes: this.cubes,
         positions: this.targets,
-        excludeId: cubeId
+        excludeId: cubeId,
+        current: this.display.get(cubeId) || null
       });
     }
 
