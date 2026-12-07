@@ -52,6 +52,12 @@ function createServer(options = {}) {
   app.get("/", (_req, res) => res.sendFile(path.join(ROOT, "index.html")));
   app.get("/control", (_req, res) => res.sendFile(path.join(ROOT, "index.html")));
   app.get("/host-debug", (_req, res) => res.sendFile(path.join(ROOT, "host-debug.html")));
+  // V2: misma app con ajustes de jugabilidad (grilla snap, sin castigo por
+  // solape, devolución de cubo al desconectarse). V1 queda intacta en /.
+  app.use("/v2", express.static(path.join(ROOT, "v2")));
+  app.get("/v2", (_req, res) => res.sendFile(path.join(ROOT, "v2", "index.html")));
+  app.get("/v2/", (_req, res) => res.sendFile(path.join(ROOT, "v2", "index.html")));
+  app.get("/v2/control", (_req, res) => res.sendFile(path.join(ROOT, "v2", "index.html")));
   app.get("/api/health", (_req, res) => res.json({ ok: true, rooms: rooms.size, uptime: Math.round(process.uptime()), lan: getLanIp() }));
   app.get("/api/rooms/:id", (req, res) => {
     const room = rooms.get(String(req.params.id || "").toUpperCase());
@@ -60,7 +66,11 @@ function createServer(options = {}) {
   });
 
   function baseUrl() { return settings.publicUrl ? settings.publicUrl.replace(/\/$/, "") : `http://${getLanIp()}:${settings.port}`; }
-  function joinUrl(roomId) { return `${baseUrl()}/control?room=${roomId}&join=1`; }
+  function roomPrefix(roomId) {
+    const room = rooms.get(roomId);
+    return room && room.version === 2 ? "/v2" : "";
+  }
+  function joinUrl(roomId) { return `${baseUrl()}${roomPrefix(roomId)}/control?room=${roomId}&join=1`; }
   async function makeQr(roomId) {
     const cached = qrCache.get(roomId);
     if (cached) return cached;
@@ -113,7 +123,7 @@ function createServer(options = {}) {
   }
 
   function hostLink(roomId, hostToken) {
-    return `/?room=${encodeURIComponent(roomId)}&hostToken=${encodeURIComponent(hostToken)}`;
+    return `${roomPrefix(roomId)}/?room=${encodeURIComponent(roomId)}&hostToken=${encodeURIComponent(hostToken)}`;
   }
 
   function isLeaderSocket(socket, room) {
@@ -175,7 +185,8 @@ function createServer(options = {}) {
       try {
         const code = generateRoomCode(rooms);
         const hostToken = randomUUID();
-        const room = new Room(code, hostToken);
+        const version = Number(payload && payload.version) === 2 ? 2 : 1;
+        const room = new Room(code, hostToken, { version });
         room.hostSocketId = socket.id;
         rooms.set(code, room);
         socket.join(code);
@@ -537,9 +548,15 @@ function createServer(options = {}) {
       if (socket.data.role === "host") {
         const room = rooms.get(socket.data.roomId);
         if (room && room.hostSocketId === socket.id) {
+          // v2: si el host (también jugador) pierde conexión, su cubo vuelve
+          // a la bandeja para no quedar bloqueado. v1 intacto.
+          if (room.version === 2 && room.hostPlayerId) {
+            room.returnHeldToTray(room.hostPlayerId);
+          }
           room.hostSocketId = null;
           room.touch();
           io.to(room.id).emit("host:disconnected", {});
+          if (room.version === 2 && room.hostPlayerId) broadcastState(room);
         }
         return;
       }

@@ -42,11 +42,14 @@ function createCubes() {
 }
 
 class Room {
-  constructor(id, hostToken) {
+  constructor(id, hostToken, options = {}) {
     this.id = id;
     this.hostToken = hostToken;
     this.hostSocketId = null;
     this.hostPlayerId = null;
+    // v2 habilita ajustes de jugabilidad (grilla snap, sin castigo por solape,
+    // devolución de cubo al desconectarse). v1 queda intacto.
+    this.version = options.version === 2 ? 2 : 1;
     this.phase = "lobby";
     this.leaderId = null;
     this.turn = {
@@ -260,16 +263,21 @@ class Room {
       const px = Math.min(1, Math.max(0, nx));
       const py = Math.min(1, Math.max(0, ny));
       if (this.collides(cube, px, py)) {
-        // Se soltó encima de otro: vuelve a la bandeja sin avisar.
-        cube.x = cube.home.x;
-        cube.y = cube.home.y;
+        // v1: se soltó encima de otro, vuelve a la bandeja sin avisar.
+        // v2: sin castigo, conserva la última posición válida.
+        if (this.version !== 2) {
+          cube.x = cube.home.x;
+          cube.y = cube.home.y;
+        }
       } else {
         cube.x = px;
         cube.y = py;
       }
     } else if (this.collides(cube, cube.x, cube.y)) {
-      cube.x = cube.home.x;
-      cube.y = cube.home.y;
+      if (this.version !== 2) {
+        cube.x = cube.home.x;
+        cube.y = cube.home.y;
+      }
     }
     cube.heldBy = null; cube.heldAt = null; cube.heldAtHr = null;
     this.touch();
@@ -446,6 +454,7 @@ class Room {
   snapshot() {
     return {
       id: this.id,
+      version: this.version,
       phase: this.phase,
       leaderId: this.leaderId,
       hostPlayerId: this.hostPlayerId,
