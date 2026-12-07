@@ -1,4 +1,4 @@
-﻿(function (global) {
+(function (global) {
   "use strict";
 
   /*
@@ -46,7 +46,7 @@
       case "not_player": return "ENTRA EN LA SALA PARA MOVER CUBOS.";
       case "cube_unavailable": return "ESE CUBO YA ESTA EN OTRA MANO.";
       case "cube_not_held": return "YA NO SOSTIENES ESE CUBO.";
-      case "deck_empty": return "MAZO AGOTADO Â· LA PARTIDA TERMINO.";
+      case "deck_empty": return "MAZO AGOTADO · LA PARTIDA TERMINO.";
       default: return "NO SE PUDO COMPLETAR LA ACCION.";
     }
   }
@@ -118,7 +118,7 @@
   }
 
   /* El ack de create/rejoin no espera al QR: mientras tanto se muestra un
-     placeholder y el cÃ³digo llega despuÃ©s por "host:qr". */
+     placeholder y el código llega después por "host:qr". */
   function renderQr(fallbackRoomId) {
     var roomId = state.roomId || fallbackRoomId || "";
     if (refs.qr) {
@@ -132,14 +132,14 @@
     }
     if (refs.qrHint) {
       refs.qrHint.hidden = !!state.qr || !roomId;
-      refs.qrHint.textContent = state.qrError ? "QR NO DISPONIBLE Â· USA EL ENLACE" : "GENERANDO QRâ€¦";
+      refs.qrHint.textContent = state.qrError ? "QR NO DISPONIBLE · USA EL ENLACE" : "GENERANDO QR…";
     }
     if (refs.roomUrl) {
       refs.roomUrl.textContent = state.url || (global.location ? global.location.origin + "/control?room=" + roomId : "/control?room=" + roomId);
     }
   }
 
-  /* Llega a host y jugadores: el QR debe poder mostrarse desde cualquier mÃ³vil. */
+  /* Llega a host y jugadores: el QR debe poder mostrarse desde cualquier móvil. */
   function onQr(payload) {
     if (!payload) return;
     if (payload.roomId && state.roomId && payload.roomId !== state.roomId) return;
@@ -149,7 +149,7 @@
     state.qrError = !state.qr;
     state.qrPending = false;
     renderQr();
-    if (state.qr) setNotice("QR LISTO Â· COMPARTE PARA UNIRTE", "ok");
+    if (state.qr) setNotice("QR LISTO · COMPARTE PARA UNIRTE", "ok");
   }
 
   function isLeader() { return Boolean(state.room && state.playerId && state.room.leaderId === state.playerId); }
@@ -157,7 +157,7 @@
     return phase === "building" ? "ARMANDO" : phase === "frozen" ? "DETENIDO" : phase === "resolved" ? "RESUELTO" : phase === "gameover" ? "FIN" : "LOBBY";
   }
 
-  /* Giro, parada y resoluciÃ³n: el lÃ­der manda; los demÃ¡s solo miran. */
+  /* Giro, parada y resolución: el líder manda; los demás solo miran. */
   function renderActions() {
     var phase = state.room && state.room.phase;
     var leader = isLeader();
@@ -166,8 +166,8 @@
     if (refs.failedBtn) refs.failedBtn.hidden = !decide;
     if (refs.boardHint) {
       refs.boardHint.textContent = phase === "building"
-        ? (leader ? "ARRASTRA UN CUBO Â· TU CUBO SE VE EN TODOS" : "ARRASTRA UN CUBO MIENTRAS GIRA EL RELOJ")
-        : phase === "frozen" ? "PATRÃ“N CONGELADO Â· EL LÃDER RESUELVE"
+        ? (leader ? "ARRASTRA UN CUBO · TU CUBO SE VE EN TODOS" : "ARRASTRA UN CUBO MIENTRAS GIRA EL RELOJ")
+        : phase === "frozen" ? "PATRÓN CONGELADO · EL LÍDER RESUELVE"
         : "SOLO SE MUEVE MIENTRAS GIRA EL RELOJ";
     }
     if (refs.gameOver) {
@@ -175,7 +175,7 @@
     }
   }
 
-  /* El tablero solo envÃ­a intenciones; el servidor decide cada posiciÃ³n. */
+  /* El tablero solo envía intenciones; el servidor decide cada posición. */
   function onCubeGrab(cubeId) {
     if (!socket || !socket.connected) return;
     socket.emit("cube:grab", { cubeId: cubeId }, function (res) {
@@ -199,7 +199,7 @@
   function onGameOver(payload) {
     state.gameOver = true;
     if (payload && payload.state) applyRoom(payload.state);
-    setNotice("MAZO AGOTADO Â· PARTIDA TERMINADA", "error");
+    setNotice("MAZO AGOTADO · PARTIDA TERMINADA", "error");
   }
 
   function renderPlayers() {
@@ -217,7 +217,7 @@
       if (player.isLeader) {
         var leader = document.createElement("em");
         leader.className = "is-leader";
-        leader.textContent = "â˜… LÃDER Â· GIRA";
+        leader.textContent = "★ LÍDER · GIRA";
         row.appendChild(leader);
       }
       if (player.id === state.room.hostPlayerId) {
@@ -248,7 +248,7 @@
       row.style.setProperty("--player-color", waiter.color || "#f2ebd8");
       var dot = document.createElement("i");
       var name = document.createElement("strong");
-      name.textContent = pad2(waiter.position) + " Â· " + waiter.name;
+      name.textContent = pad2(waiter.position) + " · " + waiter.name;
       row.appendChild(dot); row.appendChild(name);
       if (state.isHost && inLobby) row.appendChild(kickButton(waiter.name, waiter.id, "Expulsar de la espera"));
       wf.appendChild(row);
@@ -261,10 +261,10 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "phy-kick";
-    btn.textContent = "Ã—";
+    btn.textContent = "×";
     btn.title = title;
     btn.addEventListener("click", function () {
-      askConfirm("Â¿EXPULSAR A " + name + " DE LA SALA?").then(function (ok) {
+      askConfirm("¿EXPULSAR A " + name + " DE LA SALA?").then(function (ok) {
         if (!ok || !socket) return;
         socket.emit("host:kickPlayer", { playerId: playerId }, function (res) {
           if (!res || !res.ok) setNotice(errorText(res && res.error), "error");
@@ -318,22 +318,22 @@
     (room.players || []).forEach(function (p) { if (p.id === state.playerId) me = p; });
     if (me && me.name) state.name = me.name;
     var leaderName = (room.players || []).filter(function (p) { return p.isLeader; })
-      .map(function (p) { return p.name; })[0] || "â€”";
+      .map(function (p) { return p.name; })[0] || "—";
 
     if (refs.roomCode) refs.roomCode.textContent = room.id || state.roomId || "----";
     if (refs.phaseLabel) refs.phaseLabel.textContent = phaseText(room.phase);
     if (refs.roleLabel) {
-      refs.roleLabel.textContent = state.name + (state.isHost ? " Â· HOST" : "") + (leader ? " Â· â˜… LÃDER" : "");
+      refs.roleLabel.textContent = state.name + (state.isHost ? " · HOST" : "") + (leader ? " · ★ LÍDER" : "");
     }
     if (refs.leaderNotice) {
       refs.leaderNotice.textContent = leader
-        ? "â˜… LÃDER Â· GIRAS TÃš EL RELOJ Â· PARAR Y RESOLVER TAMBIÃ‰N"
-        : "â˜… LÃDER: " + leaderName + " Â· GIRA EL RELOJ";
+        ? "★ LÍDER · GIRAS TÚ EL RELOJ · PARAR Y RESOLVER TAMBIÉN"
+        : "★ LÍDER: " + leaderName + " · GIRA EL RELOJ";
       refs.leaderNotice.classList.toggle("is-leader", leader);
     }
     if (refs.leaderFlag) {
       refs.leaderFlag.hidden = !leader;
-      refs.leaderFlag.textContent = leader ? "â˜… LÃDER Â· GIRA EL RELOJ" : "";
+      refs.leaderFlag.textContent = leader ? "★ LÍDER · GIRA EL RELOJ" : "";
     }
 
     if (refs.hostPanel) refs.hostPanel.hidden = !state.isHost;
@@ -418,8 +418,8 @@
     });
 
     socket.on("turn:started", function (payload) {
-      /* Primero el estado (quiÃ©n es lÃ­der): si no, syncTurnControls aborta
-         el giro del jugador que no es lÃ­der apenas empieza. */
+      /* Primero el estado (quién es líder): si no, syncTurnControls aborta
+         el giro del jugador que no es líder apenas empieza. */
       if (payload && payload.state) applyRoom(payload.state);
       if (SHOTNOBYL.App && SHOTNOBYL.App.onTurnStarted &&
           !(SHOTNOBYL.Perinola && SHOTNOBYL.Perinola.isRunning())) {
@@ -441,8 +441,8 @@
       setNotice("SISTEMA REINICIADO", "ok");
     });
 
-    /* Cubos: las posiciones vÃ¡lidas llegan del servidor; las colisiones y
-       los movimientos rechazados no generan ninguna notificaciÃ³n. */
+    /* Cubos: las posiciones válidas llegan del servidor; las colisiones y
+       los movimientos rechazados no generan ninguna notificación. */
     socket.on("cube:grabbed", function (payload) {
       if (board && payload && payload.state) board.setState(payload.state);
     });
@@ -599,7 +599,7 @@
       clearPlayerSession();
       adoptHost(res);
       setJoinError("");
-      setNotice("SALA CREADA Â· COMPARTE EL QR", "ok");
+      setNotice("SALA CREADA · COMPARTE EL QR", "ok");
     });
   }
 
@@ -636,7 +636,7 @@
     var targetId = refs.transferSelect ? refs.transferSelect.value : "";
     if (!targetId) return;
     var target = ((state.room && state.room.players) || []).find(function (p) { return p.id === targetId; });
-    askConfirm("Â¿CEDER LA PARTIDA A " + (target ? target.name : "ESE JUGADOR") + "? SALDRAS DE LA SALA.").then(function (ok) {
+    askConfirm("¿CEDER LA PARTIDA A " + (target ? target.name : "ESE JUGADOR") + "? SALDRAS DE LA SALA.").then(function (ok) {
       if (!ok) return;
       socket.emit("host:transfer", { targetPlayerId: targetId }, function (res) {
         if (!res || !res.ok) { setNotice(errorText(res && res.error), "error"); return; }
@@ -849,8 +849,8 @@
     }
     if (refs.joinDetected && urlRoom) {
       refs.joinDetected.hidden = false;
-      refs.joinDetected.textContent = "CÃ“DIGO DE SALA DETECTADO: " + urlRoom +
-        (sameRoomPlayer ? " Â· SESIÃ“N RECUPERADA" : " Â· CONFIRMA O CAMBIA TU NOMBRE Y UNETE");
+      refs.joinDetected.textContent = "CÓDIGO DE SALA DETECTADO: " + urlRoom +
+        (sameRoomPlayer ? " · SESIÓN RECUPERADA" : " · CONFIRMA O CAMBIA TU NOMBRE Y UNETE");
     }
 
     if (urlRoom && urlHostToken) {
@@ -869,7 +869,7 @@
     connect();
     showScreen(state.roomId ? "play" : "join");
     renderActions();
-    /* Al llegar del QR el cÃ³digo ya estÃ¡ puesto: el nombre viene precargado
+    /* Al llegar del QR el código ya está puesto: el nombre viene precargado
        pero se puede cambiar, y la entrada la confirma el jugador. */
     if (fromQr && !sameRoomPlayer && refs.nameInput) {
       refs.nameInput.focus();
@@ -902,4 +902,3 @@
 
   init();
 })(window);
-

@@ -1,16 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111014">
-  <meta name="description" content="SHOTNOBYL â€” Reloj atÃ³mico y medidor de radiaciÃ³n digital para el juego cooperativo de reflejos, alcohol y supervivencia nuclear.">
-  <title>SHOTNOBYL Â· Protocolo Reactor 04</title>
+  <meta name="description" content="SHOTNOBYL — Reloj atómico y medidor de radiación digital para el juego cooperativo de reflejos, alcohol y supervivencia nuclear.">
+  <title>SHOTNOBYL V2 · Protocolo Reactor 04</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Share+Tech+Mono&family=Special+Elite&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=20261130y">
+  <link rel="stylesheet" href="/css/styles.css?v=20261130y">
   <link rel="stylesheet" href="/css/phygital.css?v=20261130zzzzz">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
@@ -29,12 +29,12 @@
 </head>
 <body data-state="idle">
 
-  <!-- Muro de activaciÃ³n (DRM): cubre la app si no hay token en localStorage. -->
+  <!-- Muro de activación (DRM): cubre la app si no hay token en localStorage. -->
   <div id="activationWall" class="activation-wall">
     <div class="activation-wall__box">
-      <span class="activation-wall__kicker">PROTOCOLO DE ACTIVACIÃ“N</span>
+      <span class="activation-wall__kicker">PROTOCOLO DE ACTIVACIÓN</span>
       <h2 class="activation-wall__title">SHOTNOBYL</h2>
-      <p class="activation-wall__lead">Ingresa el cÃ³digo de tu caja para activar el sistema.</p>
+      <p class="activation-wall__lead">Ingresa el código de tu caja para activar el sistema.</p>
       <div class="activation-wall__form">
         <input type="text" id="activationCode" class="activation-wall__input" placeholder="STN-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="20">
         <button type="button" class="btn btn--start activation-wall__btn" id="activationBtn">
@@ -42,7 +42,7 @@
         </button>
       </div>
       <p class="activation-wall__error" id="activationError" hidden></p>
-      <p class="activation-wall__hint">El cÃ³digo se encuentra en el interior de la caja fÃ­sica de SHOTNOBYL.</p>
+      <p class="activation-wall__hint">El código se encuentra en el interior de la caja física de SHOTNOBYL.</p>
     </div>
   </div>
 
@@ -127,10 +127,10 @@
 
   <div class="boot" id="boot" aria-hidden="true">
     <div class="boot__box">
-      <div class="boot__top">CONECTANDO CON EL NÃšCLEO<span class="boot__dots">...</span></div>
+      <div class="boot__top">CONECTANDO CON EL NÚCLEO<span class="boot__dots">...</span></div>
       <div class="boot__logo">SHOTNOBYL</div>
       <div class="boot__bar"><span></span></div>
-      <div class="boot__meta">PROTOCOLO 04 Â· RELOJ ATÃ“MICO + MEDIDOR Â· <b>EN LÃNEA</b></div>
+      <div class="boot__meta">PROTOCOLO 04 · V2 · RELOJ ATÓMICO + MEDIDOR · <b>EN LÍNEA</b></div>
     </div>
   </div>
 
@@ -142,16 +142,16 @@
         </span>
         <span class="brand__text">
           <span class="logo" data-text="SHOTNOBYL">SHOTNOBYL</span>
-          <span class="tagline">JUEGO DE REFLEJOS Â· ALCOHOL Â· SUPERVIVENCIA NUCLEAR</span>
+          <span class="tagline">JUEGO DE REFLEJOS · ALCOHOL · SUPERVIVENCIA NUCLEAR</span>
         </span>
-        <span class="brand__stamp" aria-hidden="true">PROTOTIPO<br>NO APTO<br>PARA NIÃ‘OS</span>
+        <span class="brand__stamp" aria-hidden="true">PROTOTIPO<br>NO APTO<br>PARA NIÑOS</span>
       </a>
 
       <div class="masthead__side">
-        <span class="brand__age">+18 Â· BEBE CON MODERACIÃ“N</span>
+        <span class="brand__age">+18 · BEBE CON MODERACIÓN</span>
         <button type="button" class="btn btn--ghost" id="rulesBtn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg>
-          CÃ“MO JUGAR
+          CÓMO JUGAR
         </button>
         <button type="button" class="btn btn--ghost" id="phyBtn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"></use></svg>
@@ -162,22 +162,22 @@
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span>NO ABRIR LAS VÃLVULAS</span><b>â—†</b>
-        <span>EL PATRÃ“N NO SE PIENSA, SE ARMA</span><b>â—†</b>
-        <span>TIEMPO CLASIFICADO</span><b>â—†</b>
-        <span>UN SHOT NO DETIENE UN REACTOR</span><b>â—†</b>
-        <span>MANTÃ‰N EL NÃšCLEO EN VERDE</span><b>â—†</b>
-        <span>NO ABRIR LAS VÃLVULAS</span><b>â—†</b>
-        <span>EL PATRÃ“N NO SE PIENSA, SE ARMA</span><b>â—†</b>
-        <span>TIEMPO CLASIFICADO</span><b>â—†</b>
-        <span>UN SHOT NO DETIENE UN REACTOR</span><b>â—†</b>
-        <span>MANTÃ‰N EL NÃšCLEO EN VERDE</span><b>â—†</b>
+        <span>NO ABRIR LAS VÁLVULAS</span><b>◆</b>
+        <span>EL PATRÓN NO SE PIENSA, SE ARMA</span><b>◆</b>
+        <span>TIEMPO CLASIFICADO</span><b>◆</b>
+        <span>UN SHOT NO DETIENE UN REACTOR</span><b>◆</b>
+        <span>MANTÉN EL NÚCLEO EN VERDE</span><b>◆</b>
+        <span>NO ABRIR LAS VÁLVULAS</span><b>◆</b>
+        <span>EL PATRÓN NO SE PIENSA, SE ARMA</span><b>◆</b>
+        <span>TIEMPO CLASIFICADO</span><b>◆</b>
+        <span>UN SHOT NO DETIENE UN REACTOR</span><b>◆</b>
+        <span>MANTÉN EL NÚCLEO EN VERDE</span><b>◆</b>
       </div>
     </div>
   </header>
 
-  <!-- SESIÃ“N PHYGITAL: la misma interfaz para host y jugadores -->
-  <section class="phy-session" id="phyPlayScreen" hidden aria-label="SesiÃ³n multijugador">
+  <!-- SESIÓN PHYGITAL: la misma interfaz para host y jugadores -->
+  <section class="phy-session" id="phyPlayScreen" hidden aria-label="Sesión multijugador">
     <div class="phy-session__head">
       <span class="phy-session__tag">SALA <b id="phyCode">----</b></span>
       <span class="phy-session__tag" id="phyPhase">LOBBY</span>
@@ -199,18 +199,18 @@
           <ul class="phy-session__list" id="phyWaitingList"></ul>
         </div>
         <div class="phy-session__col phy-session__share">
-          <span class="phy-session__sub">UNIRSE Â· QR DE LA SALA</span>
+          <span class="phy-session__sub">UNIRSE · QR DE LA SALA</span>
           <div class="phy-qr-wrap">
-            <div class="phy-qr-hint" id="phyQrHint" hidden aria-live="polite">GENERANDO QRâ€¦</div>
+            <div class="phy-qr-hint" id="phyQrHint" hidden aria-live="polite">GENERANDO QR…</div>
             <img id="phyQr" alt="QR para unirse a la sala" src="" hidden>
           </div>
-          <code id="phyUrl">â€”</code>
+          <code id="phyUrl">—</code>
           <div class="phy-session__actions">
             <button type="button" class="phy-btn phy-btn--tiny" id="phyCopyBtn">COPIAR ENLACE</button>
           </div>
         </div>
         <div class="phy-session__col phy-session__host" id="phyHostPanel" hidden>
-          <span class="phy-session__sub">CONTROL DE SALA Â· HOST</span>
+          <span class="phy-session__sub">CONTROL DE SALA · HOST</span>
           <div class="phy-session__actions">
             <button type="button" class="phy-btn phy-btn--tiny" data-open-room>VER SALA</button>
           </div>
@@ -229,8 +229,8 @@
       <span class="tape tape--tl" aria-hidden="true"></span>
       <div class="panel__bar">
         <div class="panel__title">
-          <span class="module-num">MÃ“DULO 01</span>
-          <h2 id="perinolaTitle">RELOJ ATÃ“MICO</h2>
+          <span class="module-num">MÓDULO 01</span>
+          <h2 id="perinolaTitle">RELOJ ATÓMICO</h2>
         </div>
         <div class="status-chip" id="perinolaStatus" data-status="idle">
           <i aria-hidden="true"></i><span>EN ESPERA</span>
@@ -241,11 +241,11 @@
         <div class="wheel-stage">
           <div class="wheel-meta">
             <span>TIEMPO ALEATORIO</span>
-            <b>15â€”25 SEG</b>
+            <b>15—25 SEG</b>
             <span class="wheel-meta__stamp">CLASIFICADO</span>
           </div>
 
-          <div class="leader-flag" id="leaderFlag" hidden aria-live="polite">â˜… LÃDER Â· GIRA EL RELOJ</div>
+          <div class="leader-flag" id="leaderFlag" hidden aria-live="polite">★ LÍDER · GIRA EL RELOJ</div>
 
           <div class="wheel-wrap" id="wheelWrap">
             <svg class="timer-ring" viewBox="0 0 400 400" aria-hidden="true">
@@ -259,7 +259,7 @@
             </div>
 
             <div class="wheel" id="wheel">
-              <svg id="wheelSvg" viewBox="0 0 400 400" role="img" aria-label="Reloj atÃ³mico de seis caras: TÃº, a tu izquierda y derecha, tÃº y otro que elijas, quien tÃº elijas, todos y nadie">
+              <svg id="wheelSvg" viewBox="0 0 400 400" role="img" aria-label="Reloj atómico de seis caras: Tú, a tu izquierda y derecha, tú y otro que elijas, quien tú elijas, todos y nadie">
                 <defs>
                   <radialGradient id="hubGlow" cx="50%" cy="42%" r="62%">
                     <stop offset="0%" stop-color="#3a3b40"/>
@@ -273,7 +273,7 @@
                 <g id="wheelRotator"></g>
               </svg>
 
-              <button type="button" class="wheel-hub" id="hubBtn" aria-keyshortcuts="Enter" aria-label="Girar el reloj atÃ³mico â€” iniciar turno">
+              <button type="button" class="wheel-hub" id="hubBtn" aria-keyshortcuts="Enter" aria-label="Girar el reloj atómico — iniciar turno">
                 <span class="wheel-hub__ring" aria-hidden="true"></span>
                 <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-radiation"></use></svg>
                 <span class="wheel-hub__txt" id="hubText" aria-hidden="true">GIRA</span>
@@ -289,17 +289,17 @@
         <div class="pattern-panel" id="patternPanel">
           <div class="card-stage" id="cardStage" data-state="idle">
             <div class="card-stage__head">
-              <span class="card-stage__kicker">CARTA DE PATRÃ“N</span>
-              <span class="card-stage__num" id="cardNum">â€” / 28</span>
+              <span class="card-stage__kicker">CARTA DE PATRÓN</span>
+              <span class="card-stage__num" id="cardNum">— / 28</span>
             </div>
 
             <div class="card-frame">
               <img
                 id="patternCard"
-                src="../assets/cartas/carta_reverso.webp"
+                src="/assets/cartas/carta_reverso.webp"
                 width="533"
                 height="800"
-                alt="Reverso de la carta de patrÃ³n. Gira el reloj atÃ³mico para robar una carta."
+                alt="Reverso de la carta de patrón. Gira el reloj atómico para robar una carta."
               />
             </div>
 
@@ -312,12 +312,12 @@
               <span class="phy-board-panel__hint" id="phyBoardHint">SOLO SE MUEVE MIENTRAS GIRA EL RELOJ</span>
             </div>
             <div class="phy-board-panel__canvas">
-              <canvas id="phyBoardCanvas" width="640" height="460" aria-label="Tablero de cubos del patrÃ³n"></canvas>
+              <canvas id="phyBoardCanvas" width="640" height="460" aria-label="Tablero de cubos del patrón"></canvas>
             </div>
             <div class="phy-board-panel__actions" id="phyBoardActions">
               <div class="track-wrap phy-board-panel__level">
                 <div class="track-head">
-                  <span>EXPLOSIÃ“N</span>
+                  <span>EXPLOSIÓN</span>
                   <span class="track-head__center">NIVEL DEL REACTOR</span>
                   <span>VICTORIA</span>
                 </div>
@@ -331,15 +331,15 @@
                 </div>
 
                 <div class="track-foot">
-                  <span class="track-foot__red">âˆ’4</span>
-                  <span>CASILLA CENTRAL Â· INICIO</span>
+                  <span class="track-foot__red">−4</span>
+                  <span>CASILLA CENTRAL · INICIO</span>
                   <span class="track-foot__green">+4</span>
                 </div>
               </div>
               <button type="button" class="phy-btn phy-btn--armed" id="phyArmedBtn" hidden>ARMADO</button>
               <button type="button" class="phy-btn phy-btn--failed" id="phyFailedBtn" hidden>FALLIDO</button>
             </div>
-            <p class="phy-board-panel__over" id="phyGameOver" hidden>MAZO AGOTADO Â· PARTIDA TERMINADA Â· EL HOST PUEDE REINICIAR</p>
+            <p class="phy-board-panel__over" id="phyGameOver" hidden>MAZO AGOTADO · PARTIDA TERMINADA · EL HOST PUEDE REINICIAR</p>
           </div>
         </div>
 
@@ -351,7 +351,7 @@
                 <span class="reel__pointer" aria-hidden="true"></span>
               </div>
 
-              <button type="button" class="reel-hub" id="reelStopBtn" aria-label="Detener el reloj atÃ³mico â€” parar turno">
+              <button type="button" class="reel-hub" id="reelStopBtn" aria-label="Detener el reloj atómico — parar turno">
                 <span class="reel-hub__ring" aria-hidden="true"></span>
                 <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-radiation"></use></svg>
                 <span class="reel-hub__txt">PARA</span>
@@ -369,15 +369,15 @@
     <section class="panel panel--reactor" aria-labelledby="reactorTitle">
       <div class="panel__bar">
         <div class="panel__title">
-          <span class="module-num">MÃ“DULO 02</span>
-          <h2 id="reactorTitle">MEDIDOR DE RADIACIÃ“N</h2>
+          <span class="module-num">MÓDULO 02</span>
+          <h2 id="reactorTitle">MEDIDOR DE RADIACIÓN</h2>
         </div>
         <div class="status-chip status-chip--reactor" id="reactorStatus" data-status="stable">
           <i aria-hidden="true"></i><span>ESTABLE</span>
         </div>
       </div>
 
-      <p class="reactor-note">Â¡Si el medidor toca el extremo rojo, el reactor explota! Si toca el verde, el equipo gana.</p>
+      <p class="reactor-note">¡Si el medidor toca el extremo rojo, el reactor explota! Si toca el verde, el equipo gana.</p>
 
       <div class="reactor-body">
         <div class="core-display">
@@ -390,11 +390,11 @@
           <div class="core-stats">
             <div class="stat">
               <span class="stat__label">TEMPERATURA</span>
-              <span class="stat__value"><b id="tempValue">350</b><em>Â°C</em></span>
+              <span class="stat__value"><b id="tempValue">350</b><em>°C</em></span>
               <span class="stat__bar"><i id="tempBar"></i></span>
             </div>
             <div class="stat">
-              <span class="stat__label">RADIACIÃ“N</span>
+              <span class="stat__label">RADIACIÓN</span>
               <span class="stat__value"><b id="radValue">12.0</b><em>R/h</em></span>
               <span class="stat__bar"><i id="radBar"></i></span>
             </div>
@@ -414,13 +414,13 @@
 
     <section class="turn-summary" aria-label="Resumen de la partida">
       <div class="readout readout--mini" id="readout">
-        <span class="readout__label">TIEMPO DE REACCIÃ“N</span>
+        <span class="readout__label">TIEMPO DE REACCIÓN</span>
         <span class="readout__digits" id="timeDisplay">??</span>
         <span class="readout__sub" id="timeSub">CLASIFICADO</span>
       </div>
 
       <div class="turn-summary__log">
-        <span class="turn-summary__kicker">REGISTRO / ÃšLTIMOS TURNOS</span>
+        <span class="turn-summary__kicker">REGISTRO / ÚLTIMOS TURNOS</span>
         <div class="log-summary">
           <div><span>ACIERTOS</span><strong id="sumWins">0</strong></div>
           <div><span>FALLOS</span><strong id="sumFails">0</strong></div>
@@ -441,17 +441,17 @@
         <div class="result-card__stamp" id="resultStamp">FALLO</div>
         <div class="result-card__body">
           <div class="result-card__face">
-            <img id="resultFaceImg" src="../assets/caras/cara_1_sq.png" alt="">
+            <img id="resultFaceImg" src="/assets/caras/cara_1_sq.png" alt="">
           </div>
           <div class="result-card__text">
-            <span class="result-card__kicker" id="resultKicker">RELOJ ATÃ“MICO DETENIDO</span>
+            <span class="result-card__kicker" id="resultKicker">RELOJ ATÓMICO DETENIDO</span>
             <strong id="resultTitle">TODOS</strong>
             <p id="resultDesc">Todos beben un shot. El medidor retrocede una casilla.</p>
           </div>
         </div>
         <div class="result-card__foot">
           <span id="resultTime">T = 00.0 S</span>
-          <span id="resultDelta">NÃšCLEO âˆ’1</span>
+          <span id="resultDelta">NÚCLEO −1</span>
         </div>
       </div>
     </div>
@@ -461,41 +461,41 @@
         <span class="paper-clip" aria-hidden="true"></span>
         <div class="section-heading">
           <span class="section-heading__kicker">EL PROTOCOLO / CARA A CARA</span>
-          <h2>6 CARAS Â· 6 CONSECUENCIAS</h2>
+          <h2>6 CARAS · 6 CONSECUENCIAS</h2>
         </div>
         <p class="protocol-card__intro">
-          El reloj atÃ³mico decide quiÃ©n bebe. Cada cara tiene la misma probabilidad:
-          <b>16,66&nbsp;%</b>. Cuando el tiempo se agota, no hay negociaciÃ³n.
+          El reloj atómico decide quién bebe. Cada cara tiene la misma probabilidad:
+          <b>16,66&nbsp;%</b>. Cuando el tiempo se agota, no hay negociación.
         </p>
 
         <ul class="faces-list">
           <li class="face-row">
-            <img src="../assets/caras/cara_1_sq.png" alt="Cara del reloj atÃ³mico: TÃº">
-            <div><strong>TÃš</strong><span>El lÃ­der bebe un shot.</span></div>
+            <img src="/assets/caras/cara_1_sq.png" alt="Cara del reloj atómico: Tú">
+            <div><strong>TÚ</strong><span>El líder bebe un shot.</span></div>
             <em>1 / 6</em>
           </li>
           <li class="face-row">
-            <img src="../assets/caras/cara_2_sq.png" alt="Cara del reloj atÃ³mico: A tu izquierda y derecha">
+            <img src="/assets/caras/cara_2_sq.png" alt="Cara del reloj atómico: A tu izquierda y derecha">
             <div><strong>A TU IZQUIERDA Y DERECHA</strong><span>Los jugadores adyacentes beben.</span></div>
             <em>1 / 6</em>
           </li>
           <li class="face-row">
-            <img src="../assets/caras/cara_3_sq.png" alt="Cara del reloj atÃ³mico: TÃº y otro que elijas">
-            <div><strong>TÃš Y OTRO QUE ELIJAS</strong><span>Dos tragos, una decisiÃ³n.</span></div>
+            <img src="/assets/caras/cara_3_sq.png" alt="Cara del reloj atómico: Tú y otro que elijas">
+            <div><strong>TÚ Y OTRO QUE ELIJAS</strong><span>Dos tragos, una decisión.</span></div>
             <em>1 / 6</em>
           </li>
           <li class="face-row">
-            <img src="../assets/caras/cara_4_sq.png" alt="Cara del reloj atÃ³mico: Quien tÃº elijas">
-            <div><strong>QUIEN TÃš ELIJAS</strong><span>SeÃ±ala y reparte el shot.</span></div>
+            <img src="/assets/caras/cara_4_sq.png" alt="Cara del reloj atómico: Quien tú elijas">
+            <div><strong>QUIEN TÚ ELIJAS</strong><span>Señala y reparte el shot.</span></div>
             <em>1 / 6</em>
           </li>
           <li class="face-row">
-            <img src="../assets/caras/cara_5_sq.png" alt="Cara del reloj atÃ³mico: Todos">
+            <img src="/assets/caras/cara_5_sq.png" alt="Cara del reloj atómico: Todos">
             <div><strong>TODOS</strong><span>La mesa entera bebe.</span></div>
             <em>1 / 6</em>
           </li>
           <li class="face-row">
-            <img src="../assets/caras/cara_6_sq.png" alt="Cara del reloj atÃ³mico: Nadie">
+            <img src="/assets/caras/cara_6_sq.png" alt="Cara del reloj atómico: Nadie">
             <div><strong>NADIE</strong><span>Silencio. Esta vez se salvan.</span></div>
             <em>1 / 6</em>
           </li>
@@ -505,32 +505,32 @@
       <article class="panel panel--notes notes-card">
         <div class="section-heading">
           <span class="section-heading__kicker">NOTAS DE CAMPO</span>
-          <h2>PROCEDIMIENTO DE ESTABILIZACIÃ“N</h2>
+          <h2>PROCEDIMIENTO DE ESTABILIZACIÓN</h2>
         </div>
         <ol class="notes-list">
           <li><b>01.</b> Reparte los cubos entre los jugadores.</li>
-          <li><b>02.</b> Gira el reloj atÃ³mico y revela el patrÃ³n.</li>
-          <li><b>03.</b> Arma el patrÃ³n antes de que el tiempo se agote.</li>
-          <li><b>04.</b> DetÃ©n el reloj atÃ³mico tocando el icono central y confirma si el patrÃ³n quedÃ³ armado o fallido.</li>
+          <li><b>02.</b> Gira el reloj atómico y revela el patrón.</li>
+          <li><b>03.</b> Arma el patrón antes de que el tiempo se agote.</li>
+          <li><b>04.</b> Detén el reloj atómico tocando el icono central y confirma si el patrón quedó armado o fallido.</li>
           <li><b>05.</b> Evita que el reactor explote.</li>
         </ol>
         <div class="notes-cubes" aria-hidden="true">
-          <img src="../assets/cubos/tira_patrones.svg" alt="">
+          <img src="/assets/cubos/tira_patrones.svg" alt="">
         </div>
         <div class="notes-credits">
           <span>CREADO POR <b>THORULF &amp; NAGASH</b></span>
-          <span>PROTOTIPO Â· MEDELLÃN 2025</span>
+          <span>PROTOTIPO · MEDELLÍN 2025</span>
         </div>
       </article>
 
       <article class="panel panel--notes log-card" aria-label="Registro de turnos anteriores">
         <div class="section-heading">
           <span class="section-heading__kicker">REGISTRO DE TURNOS</span>
-          <h2>BITÃCORA DEL REACTOR</h2>
+          <h2>BITÁCORA DEL REACTOR</h2>
         </div>
         <div class="log-list" id="logList">
           <p class="log-empty" id="logEmpty">
-            Sin turnos registrados.<br>Gira el reloj atÃ³mico para abrir el registro.
+            Sin turnos registrados.<br>Gira el reloj atómico para abrir el registro.
           </p>
         </div>
         <div class="log-summary">
@@ -545,12 +545,12 @@
   <footer class="site-footer">
     <div class="site-footer__left">
       <span class="site-footer__logo">SHOTNOBYL</span>
-      <span>RELOJ ATÃ“MICO + MEDIDOR DIGITAL Â· v4.0</span>
+      <span>RELOJ ATÓMICO + MEDIDOR DIGITAL · v4.0</span>
     </div>
     <div class="site-footer__barcode" aria-hidden="true"></div>
     <div class="site-footer__right">
-      <span>IMÃGENES DEL PROTOTIPO CREADAS CON IA</span>
-      <span>JUEGA CON MODERACIÃ“N Â· 18+</span>
+      <span>IMÁGENES DEL PROTOTIPO CREADAS CON IA</span>
+      <span>JUEGA CON MODERACIÓN · 18+</span>
     </div>
   </footer>
 
@@ -559,17 +559,17 @@
       <div class="result-card__stamp" data-pop="stamp">FALLO</div>
       <div class="result-card__body">
         <div class="result-card__face">
-          <img data-pop="face" src="../assets/caras/cara_1_sq.png" alt="">
+          <img data-pop="face" src="/assets/caras/cara_1_sq.png" alt="">
         </div>
         <div class="result-card__text">
-          <span class="result-card__kicker" data-pop="kicker">RELOJ ATÃ“MICO DETENIDO</span>
+          <span class="result-card__kicker" data-pop="kicker">RELOJ ATÓMICO DETENIDO</span>
           <strong data-pop="title">TODOS</strong>
           <p data-pop="desc">Todos beben un shot.</p>
         </div>
       </div>
       <div class="result-card__foot">
         <span data-pop="time">T = 00.0 S</span>
-        <span data-pop="delta">NÃšCLEO âˆ’1</span>
+        <span data-pop="delta">NÚCLEO −1</span>
       </div>
     </div>
   </div>
@@ -579,7 +579,7 @@
 
   <dialog class="modal modal--rules" id="rulesDialog" aria-labelledby="rulesTitle">
     <div class="modal__paper">
-      <button type="button" class="modal__close" data-close="rulesDialog" aria-label="Cerrar reglas">Ã—</button>
+      <button type="button" class="modal__close" data-close="rulesDialog" aria-label="Cerrar reglas">×</button>
       <div class="modal__masthead">
         <span class="modal__brand" aria-hidden="true">
           <span class="modal__brand-mark">
@@ -587,8 +587,8 @@
           </span>
           <span class="modal__brand-word">SHOTNOBYL</span>
         </span>
-        <span class="modal__kicker">LIBRO DE REGLAS Â· PROTOCOLO 04</span>
-        <h2 id="rulesTitle">CÃ“MO SOBREVIVIR<br>AL REACTOR</h2>
+        <span class="modal__kicker">LIBRO DE REGLAS · PROTOCOLO 04</span>
+        <h2 id="rulesTitle">CÓMO SOBREVIVIR<br>AL REACTOR</h2>
         <span class="modal__stamp">LEER ANTES<br>DE BEBER</span>
       </div>
 
@@ -602,53 +602,53 @@
           <section>
             <h3>Un turno</h3>
             <ol class="rules-steps">
-              <li><b>Reparto.</b> El lÃ­der distribuye los cubos entre los jugadores. El liderazgo pasa al siguiente jugador en cada turno.</li>
-              <li><b>Giro.</b> Toca el <b>icono central</b> o desliza el dedo sobre la rueda. El reloj atÃ³mico elige un tiempo secreto entre 15 y 25 segundos.</li>
-              <li><b>PatrÃ³n.</b> Todos reconstruyen el patrÃ³n de la carta con los cubos de colores.</li>
-              <li><b>ResoluciÃ³n.</b> DetÃ©n el reloj atÃ³mico tocando el <b>icono central</b> o con la tecla <kbd>Enter</kbd>. Al detenerse, el grupo reporta si el patrÃ³n quedÃ³ <b class="is-green">ARMADO</b> o <b class="is-red">FALLIDO</b>: si estÃ¡ armado, nadie bebe y el medidor avanza una casilla hacia el verde; si estÃ¡ fallido, todos beben un shot y retrocede una casilla hacia el rojo.</li>
+              <li><b>Reparto.</b> El líder distribuye los cubos entre los jugadores. El liderazgo pasa al siguiente jugador en cada turno.</li>
+              <li><b>Giro.</b> Toca el <b>icono central</b> o desliza el dedo sobre la rueda. El reloj atómico elige un tiempo secreto entre 15 y 25 segundos.</li>
+              <li><b>Patrón.</b> Todos reconstruyen el patrón de la carta con los cubos de colores.</li>
+              <li><b>Resolución.</b> Detén el reloj atómico tocando el <b>icono central</b> o con la tecla <kbd>Enter</kbd>. Al detenerse, el grupo reporta si el patrón quedó <b class="is-green">ARMADO</b> o <b class="is-red">FALLIDO</b>: si está armado, nadie bebe y el medidor avanza una casilla hacia el verde; si está fallido, todos beben un shot y retrocede una casilla hacia el rojo.</li>
             </ol>
           </section>
 
           <section>
             <h3>Si el tiempo se agota</h3>
-            <p>Suena la alarma, el reloj atÃ³mico se detiene en una cara al azar y se cumple su consecuencia. El medidor <b>retrocede una casilla</b> hacia el rojo.</p>
+            <p>Suena la alarma, el reloj atómico se detiene en una cara al azar y se cumple su consecuencia. El medidor <b>retrocede una casilla</b> hacia el rojo.</p>
           </section>
 
           <section>
             <h3>Otras formas de fallar</h3>
-            <p>Si el patrÃ³n estÃ¡ incompleto o mal armado, todos beben un shot y el medidor retrocede una casilla: toca <span class="is-red">FALLIDO</span> cuando el reloj atÃ³mico se detenga.</p>
+            <p>Si el patrón está incompleto o mal armado, todos beben un shot y el medidor retrocede una casilla: toca <span class="is-red">FALLIDO</span> cuando el reloj atómico se detenga.</p>
           </section>
 
           <section>
             <h3>Fin del juego</h3>
             <ul class="rules-end">
-              <li><b class="is-green">Extremo verde:</b> el equipo estabiliza el nÃºcleo y gana.</li>
+              <li><b class="is-green">Extremo verde:</b> el equipo estabiliza el núcleo y gana.</li>
               <li><b class="is-red">Extremo rojo:</b> el reactor explota. Derrota.</li>
             </ul>
-            <p class="rules-small">En la mesa, el mazo tambiÃ©n puede terminar la partida: si el medidor estÃ¡ mÃ¡s cerca del verde, gana el equipo; si estÃ¡ en el centro o hacia el rojo, pierde.</p>
+            <p class="rules-small">En la mesa, el mazo también puede terminar la partida: si el medidor está más cerca del verde, gana el equipo; si está en el centro o hacia el rojo, pierde.</p>
           </section>
         </div>
 
         <aside class="rules-aside">
           <figure class="rules-figure">
-            <img src="../assets/reloj_atomico.png" alt="Reloj atÃ³mico de seis caras">
-            <figcaption>RELOJ ATÃ“MICO Â· 6 CARAS</figcaption>
+            <img src="/assets/reloj_atomico.png" alt="Reloj atómico de seis caras">
+            <figcaption>RELOJ ATÓMICO · 6 CARAS</figcaption>
           </figure>
 
           <div class="rules-faces">
-            <h3>Acciones del reloj atÃ³mico</h3>
+            <h3>Acciones del reloj atómico</h3>
             <ul>
-              <li><img src="../assets/caras/cara_1_sq.png" alt=""><span><b>TÃº</b></span></li>
-              <li><img src="../assets/caras/cara_2_sq.png" alt=""><span><b>A tu izquierda y derecha</b></span></li>
-              <li><img src="../assets/caras/cara_3_sq.png" alt=""><span><b>TÃº y otro que elijas</b></span></li>
-              <li><img src="../assets/caras/cara_4_sq.png" alt=""><span><b>Quien tÃº elijas</b></span></li>
-              <li><img src="../assets/caras/cara_5_sq.png" alt=""><span><b>Todos</b></span></li>
-              <li><img src="../assets/caras/cara_6_sq.png" alt=""><span><b>Nadie</b></span></li>
+              <li><img src="/assets/caras/cara_1_sq.png" alt=""><span><b>Tú</b></span></li>
+              <li><img src="/assets/caras/cara_2_sq.png" alt=""><span><b>A tu izquierda y derecha</b></span></li>
+              <li><img src="/assets/caras/cara_3_sq.png" alt=""><span><b>Tú y otro que elijas</b></span></li>
+              <li><img src="/assets/caras/cara_4_sq.png" alt=""><span><b>Quien tú elijas</b></span></li>
+              <li><img src="/assets/caras/cara_5_sq.png" alt=""><span><b>Todos</b></span></li>
+              <li><img src="/assets/caras/cara_6_sq.png" alt=""><span><b>Nadie</b></span></li>
             </ul>
           </div>
 
           <div class="rules-credits">
-            <p><b>Un juego de Thorulf y Nagash.</b><br>David GÃ³mez Molina Â· Pablo Ortiz Morales<br>MedellÃ­n, Colombia Â· 2025</p>
+            <p><b>Un juego de Thorulf y Nagash.</b><br>David Gómez Molina · Pablo Ortiz Morales<br>Medellín, Colombia · 2025</p>
           </div>
         </aside>
       </div>
@@ -659,13 +659,13 @@
     <div class="modal__end">
       <span class="modal__end-burst" aria-hidden="true"></span>
       <div class="modal__end-icon"><svg viewBox="0 0 64 64"><use href="#i-trophy"></use></svg></div>
-      <span class="modal__kicker">NÃšCLEO ESTABILIZADO</span>
-      <h2 id="winTitle">Â¡VICTORIA<br>DEL EQUIPO!</h2>
-      <p>El medidor alcanzÃ³ el extremo verde. El reactor respira. Por ahora.</p>
+      <span class="modal__kicker">NÚCLEO ESTABILIZADO</span>
+      <h2 id="winTitle">¡VICTORIA<br>DEL EQUIPO!</h2>
+      <p>El medidor alcanzó el extremo verde. El reactor respira. Por ahora.</p>
       <div class="end-stats">
         <div><span>TURNOS</span><strong id="winTurns">0</strong></div>
         <div><span>ACIERTOS</span><strong id="winWins">0</strong></div>
-        <div><span>RACHA MÃX.</span><strong id="winStreak">0</strong></div>
+        <div><span>RACHA MÁX.</span><strong id="winStreak">0</strong></div>
       </div>
       <div class="end-actions">
         <button type="button" class="btn btn--start" data-reset-and-close>
@@ -680,13 +680,13 @@
     <div class="modal__end">
       <span class="modal__end-burst" aria-hidden="true"></span>
       <div class="modal__end-icon"><svg viewBox="0 0 64 64"><use href="#i-skull"></use></svg></div>
-      <span class="modal__kicker">FALLO CRÃTICO DEL REACTOR</span>
-      <h2 id="loseTitle">FUSIÃ“N<br>DEL NÃšCLEO</h2>
-      <p>El medidor alcanzÃ³ el extremo rojo. La zona es ahora material de exposiciÃ³n. Beban por los caÃ­dos.</p>
+      <span class="modal__kicker">FALLO CRÍTICO DEL REACTOR</span>
+      <h2 id="loseTitle">FUSIÓN<br>DEL NÚCLEO</h2>
+      <p>El medidor alcanzó el extremo rojo. La zona es ahora material de exposición. Beban por los caídos.</p>
       <div class="end-stats">
         <div><span>TURNOS</span><strong id="loseTurns">0</strong></div>
         <div><span>FALLOS</span><strong id="loseFails">0</strong></div>
-        <div><span>RACHA MÃX.</span><strong id="loseStreak">0</strong></div>
+        <div><span>RACHA MÁX.</span><strong id="loseStreak">0</strong></div>
       </div>
       <div class="end-actions">
         <button type="button" class="btn btn--danger" data-reset-and-close>
@@ -700,28 +700,28 @@
   <dialog class="modal modal--pattern" id="patternDialog" aria-labelledby="patternTitle">
     <div class="modal__paper">
       <div class="modal__masthead">
-        <span class="modal__kicker">RELOJ ATÃ“MICO DETENIDO</span>
-        <h2 id="patternTitle">Â¿QUEDÃ“<br>ARMADO?</h2>
+        <span class="modal__kicker">RELOJ ATÓMICO DETENIDO</span>
+        <h2 id="patternTitle">¿QUEDÓ<br>ARMADO?</h2>
         <span class="modal__stamp">EL GRUPO<br>REPORTA</span>
       </div>
 
-      <p class="pattern-check__lead">Comparen el patrÃ³n y reporten.</p>
+      <p class="pattern-check__lead">Comparen el patrón y reporten.</p>
       <div class="pattern-check__board">
         <p class="pattern-check__boardLabel">MESA DE ARMADO</p>
         <img id="patternDlgBoard" src="" alt="Captura de la mesa de armado al detener el reloj">
       </div>
       <div class="pattern-check__card">
-        <img id="patternDlgCard" src="../assets/cartas/carta_reverso.webp" alt="Carta de patrÃ³n de esta ronda">
+        <img id="patternDlgCard" src="/assets/cartas/carta_reverso.webp" alt="Carta de patrón de esta ronda">
       </div>
 
       <div class="end-actions pattern-actions">
         <button type="button" class="btn btn--success" id="patternYes">
           <span class="btn__main"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg> ARMADO</span>
-          <span class="btn__desc">PatrÃ³n completo y correcto Â· nadie bebe Â· medidor +1 al verde.</span>
+          <span class="btn__desc">Patrón completo y correcto · nadie bebe · medidor +1 al verde.</span>
         </button>
         <button type="button" class="btn btn--danger" id="patternNo">
           <span class="btn__main"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-skull"></use></svg> FALLIDO</span>
-          <span class="btn__desc">PatrÃ³n incompleto o con errores Â· todos beben Â· medidor âˆ’1 al rojo.</span>
+          <span class="btn__desc">Patrón incompleto o con errores · todos beben · medidor −1 al rojo.</span>
         </button>
       </div>
     </div>
@@ -730,20 +730,20 @@
   <!-- Informacion de sala (la gestion real esta en la barra comun) -->
   <dialog class="modal modal--phy" id="phyLobbyDialog" aria-labelledby="phyLobbyTitle">
     <div class="modal__paper phy-lobby">
-      <button type="button" class="modal__close" data-close="phyLobbyDialog" aria-label="Cerrar">Ã—</button>
+      <button type="button" class="modal__close" data-close="phyLobbyDialog" aria-label="Cerrar">×</button>
       <div class="modal__masthead">
-        <span class="modal__kicker">MÃ“DULO 03 Â· MESA VIRTUAL</span>
+        <span class="modal__kicker">MÓDULO 03 · MESA VIRTUAL</span>
         <h2 id="phyLobbyTitle">MULTIJUGADOR<br>PHYGITAL</h2>
         <span class="modal__stamp">SALA<br>LOCAL</span>
       </div>
-      <p>Usa la barra de sesiÃ³n para crear sala, compartir el QR, expulsar jugadores o ceder el host. El reloj lo controla Ãºnicamente el lÃ­der del turno.</p>
+      <p>Usa la barra de sesión para crear sala, compartir el QR, expulsar jugadores o ceder el host. El reloj lo controla únicamente el líder del turno.</p>
     </div>
   </dialog>
 
-  <!-- CONFIRMACIÃ“N DE ACCIONES DEL HOST -->
+  <!-- CONFIRMACIÓN DE ACCIONES DEL HOST -->
   <dialog class="modal modal--phy" id="phyConfirmDialog" aria-labelledby="phyConfirmTitle">
     <div class="modal__paper phy-confirm">
-      <span class="modal__kicker">MÃ“DULO 03 Â· CONTROL DE SALA</span>
+      <span class="modal__kicker">MÓDULO 03 · CONTROL DE SALA</span>
       <h2 id="phyConfirmTitle">CONFIRMAR</h2>
       <p id="phyConfirmMessage"></p>
       <div class="phy-confirm__actions">
@@ -756,9 +756,9 @@
   <!-- INGRESO A SALA (Igual para host y jugadores) -->
   <div class="phy-join-overlay" id="phyJoinScreen" hidden>
     <div class="phy-join-card">
-      <span class="modal__kicker">MÃ“DULO 03 Â· PARTIDA PHYGITAL</span>
+      <span class="modal__kicker">MÓDULO 03 · PARTIDA PHYGITAL</span>
       <h2>ENTRAR A LA SALA</h2>
-      <p>Crea una sala o escanea el QR: el cÃ³digo se llena solo. Escribe o confirma tu nombre y pulsa UNIRSE.</p>
+      <p>Crea una sala o escanea el QR: el código se llena solo. Escribe o confirma tu nombre y pulsa UNIRSE.</p>
       <p class="phy-join-detected" id="phyJoinDetected" hidden aria-live="polite"></p>
       <form id="phyJoinForm" class="phy-join-form">
         <label>
@@ -766,7 +766,7 @@
           <input id="phyNameInput" type="text" maxlength="16" autocomplete="nickname" placeholder="JUGADOR">
         </label>
         <label>
-          <span>CÃ“DIGO DE SALA</span>
+          <span>CÓDIGO DE SALA</span>
           <input id="phyRoomInput" type="text" maxlength="4" inputmode="latin" autocomplete="off" placeholder="XXXX">
         </label>
         <button type="submit" class="phy-btn phy-btn--primary" id="phyJoinBtn">UNIRSE</button>
@@ -774,7 +774,7 @@
       <button type="button" class="phy-btn phy-btn--ghost" id="phyCreateBtn">CREAR SALA</button>
       <p class="phy-join-error" id="phyJoinError" hidden></p>
       <p class="phy-join-status" id="phyJoinStatus" hidden></p>
-      <p class="phy-join-hint">Un Ãºnico enlace para todos: /control tambiÃ©n abre esta misma pantalla.</p>
+      <p class="phy-join-hint">Un único enlace para todos: /control también abre esta misma pantalla.</p>
     </div>
   </div>
 
@@ -783,7 +783,7 @@
     <div class="phy-join-card">
       <span class="modal__kicker">LISTA DE ESPERA</span>
       <h2>ESPERANDO PLAZA</h2>
-      <p>Tu posiciÃ³n: <b id="phyWaitingPosition">1</b> de <b id="phyWaitingCount">1</b>. Turno actual: <b id="phyWaitingTurn">00</b>.</p>
+      <p>Tu posición: <b id="phyWaitingPosition">1</b> de <b id="phyWaitingCount">1</b>. Turno actual: <b id="phyWaitingTurn">00</b>.</p>
       <p id="phyWaitingNote">ESPERANDO UNA PLAZA</p>
       <button type="button" class="phy-btn phy-btn--ghost" id="phyWaitingLeaveBtn">SALIR DE LA ESPERA</button>
     </div>
@@ -794,10 +794,10 @@
     <div class="modal__paper phy-confirm">
       <span class="modal__kicker">NUEVO HOST</span>
       <h2 id="phyHostGrantedTitle">HOST CEDIDO</h2>
-      <p>Ahora eres el host. Puedes tomar el control aquÃ­ o abrir el enlace privado.</p>
-      <code id="phyHostGrantedLink">â€”</code>
+      <p>Ahora eres el host. Puedes tomar el control aquí o abrir el enlace privado.</p>
+      <code id="phyHostGrantedLink">—</code>
       <div class="phy-confirm__actions">
-        <button type="button" class="phy-btn phy-btn--primary" id="phyHostGrantedAccept">TOMAR AQUÃ</button>
+        <button type="button" class="phy-btn phy-btn--primary" id="phyHostGrantedAccept">TOMAR AQUÍ</button>
         <button type="button" class="phy-btn" id="phyHostGrantedOpen">ABRIR ENLACE</button>
         <button type="button" class="phy-btn" id="phyHostGrantedClose">CERRAR</button>
       </div>
@@ -806,13 +806,11 @@
 
   <script>window.SHOTNOBYL_APP_VERSION = 2;</script>
   <script src="/socket.io/socket.io.js"></script>
-  <script src="../js/config.js?v=20261130a"></script>
-  <script src="../js/reactor.js?v=20261130a"></script>
-  <script src="../js/perinola.js?v=20261130g"></script>
-  <script src="../js/app.js?v=20261130q"></script>
-  <script src="js/phygital/board.js?v=20261130l"></script>
-  <script src="js/phygital/session.js?v=20261130w"></script>
+  <script src="/v2/js/config.js?v=20261207v2"></script>
+  <script src="/v2/js/reactor.js?v=20261207v2"></script>
+  <script src="/v2/js/perinola.js?v=20261207v2"></script>
+  <script src="/v2/js/app.js?v=20261207v2"></script>
+  <script src="/v2/js/phygital/board.js?v=20261207v2"></script>
+  <script src="/v2/js/phygital/session.js?v=20261207v2"></script>
 </body>
 </html>
-
-

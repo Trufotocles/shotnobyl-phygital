@@ -15,7 +15,7 @@
   const TRAY = { x: 0.65, y: 0.01, w: 0.34, h: 0.98 };
   const SYMBOL_ORDER = ["green", "cyan", "magenta", "red"];
   /* tira_patrones.svg: cuatro recuadros de 100x100 en x=14,128,242,356, y=14. */
-  const SYMBOL_SRC = "assets/cubos/tira_patrones.svg";
+  const SYMBOL_SRC = "/assets/cubos/tira_patrones.svg";
   const SYMBOL_CROP = { x: 14, y: 14, size: 100, step: 114 };
 
   function clamp(value, min, max) { return value < min ? min : value > max ? max : value; }
