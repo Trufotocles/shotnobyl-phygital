@@ -59,18 +59,13 @@
   }
 
   function nearestGrid(value, min, max, step) {
-    const n = Math.round((value - min) / step);
-    const snapped = min + n * step;
+    // Múltiplos limpios (vértices y puntos medios), sin offset de origen.
+    const snapped = Math.round(value / step) * step;
     return clamp(snapped, min, max);
   }
 
   function snapGridPoint(x, y, options) {
     if (!GRID_SNAP.enabled || options.phase !== "building") return { x: x, y: y };
-    const zone = buildZoneRect();
-    // Solo se hace snap dentro de la zona de armado; fuera (bandeja) se mueve libre.
-    if (x < BUILD.x || x > BUILD.x + BUILD.w || y < BUILD.y || y > BUILD.y + BUILD.h) {
-      return { x: x, y: y };
-    }
 
     const others = (options.cubes || []).filter(function (cube) {
       return cube.id !== options.excludeId;
@@ -79,12 +74,10 @@
       return { x: point ? point.x : cube.x, y: point ? point.y : cube.y };
     });
 
+    const gapX = Math.max(GRID_SNAP.minGap, (options.cubeSize || 0) / (options.width || 1));
+    const gapY = Math.max(GRID_SNAP.minGap, (options.cubeSize || 0) / (options.height || 1));
+
     function free(px, py) {
-      // Separación mínima: respeta al servidor (distancia circular) y además
-      // la huella visual del cubo (ancho/alto en píxeles), para que no se
-      // superpongan aunque el canvas no sea cuadrado.
-      const gapX = Math.max(GRID_SNAP.minGap, (options.cubeSize || 0) / (options.width || 1));
-      const gapY = Math.max(GRID_SNAP.minGap, (options.cubeSize || 0) / (options.height || 1));
       return others.every(function (other) {
         const dx = Math.abs(other.x - px);
         const dy = Math.abs(other.y - py);
@@ -92,22 +85,48 @@
       });
     }
 
-    const baseX = nearestGrid(x, zone.x0, zone.x1, GRID_SNAP.step);
-    const baseY = nearestGrid(y, zone.y0, zone.y1, GRID_SNAP.step);
-    if (free(baseX, baseY)) return { x: baseX, y: baseY };
+    const zone = buildZoneRect();
+    const inBuild = x >= BUILD.x && x <= BUILD.x + BUILD.w && y >= BUILD.y && y <= BUILD.y + BUILD.h;
 
-    // El punto mas cercano esta ocupado: buscar el punto libre mas proximo.
+    let candidates;
+    if (inBuild) {
+      // Zona de armado: grilla de vértices (cubo) + puntos medios (medio cubo).
+      const baseX = nearestGrid(x, zone.x0, zone.x1, GRID_SNAP.step);
+      const baseY = nearestGrid(y, zone.y0, zone.y1, GRID_SNAP.step);
+      candidates = [];
+      const maxR = GRID_SNAP.search;
+      for (let dy = -maxR; dy <= maxR; dy++) {
+        for (let dx = -maxR; dx <= maxR; dx++) {
+          candidates.push({
+            x: clamp(baseX + dx * GRID_SNAP.step, zone.x0, zone.x1),
+            y: clamp(baseY + dy * GRID_SNAP.step, zone.y0, zone.y1)
+          });
+        }
+      }
+    } else {
+      // Bandeja/hueco: sin grilla, pero sin permitir superposición. Se busca
+      // un hueco libre alrededor del puntero.
+      candidates = [];
+      const span = Math.max(gapX, gapY);
+      for (let k = 0; k <= GRID_SNAP.search * 2; k++) {
+        const off = k * span * 0.5;
+        for (let a = 0; a < 8; a++) {
+          const ang = a * Math.PI / 4;
+          candidates.push({
+            x: clamp(x + Math.cos(ang) * off, 0, 1),
+            y: clamp(y + Math.sin(ang) * off, 0, 1)
+          });
+        }
+      }
+    }
+
     let best = null;
     let bestDist = Infinity;
-    const maxR = GRID_SNAP.search;
-    for (let dy = -maxR; dy <= maxR; dy++) {
-      for (let dx = -maxR; dx <= maxR; dx++) {
-        const cx = clamp(baseX + dx * GRID_SNAP.step, zone.x0, zone.x1);
-        const cy = clamp(baseY + dy * GRID_SNAP.step, zone.y0, zone.y1);
-        if (!free(cx, cy)) continue;
-        const d = Math.hypot(cx - x, cy - y);
-        if (d < bestDist) { bestDist = d; best = { x: cx, y: cy }; }
-      }
+    for (let i = 0; i < candidates.length; i++) {
+      const c = candidates[i];
+      if (!free(c.x, c.y)) continue;
+      const d = Math.hypot(c.x - x, c.y - y);
+      if (d < bestDist) { bestDist = d; best = { x: c.x, y: c.y }; }
     }
     // Sin hueco libre cerca: mantener la posición actual (nunca saltar a un
     // punto ocupado, que produciría superposición visual).
@@ -482,25 +501,28 @@
       const stepX = GRID_SNAP.step * this.width;
       const stepY = GRID_SNAP.step * this.height;
       if (stepX < 2 || stepY < 2) return;
+      // Origen limpio (múltiplos del paso) para que coincida con el snap.
+      const startX = Math.ceil(x0 / stepX) * stepX;
+      const startY = Math.ceil(y0 / stepY) * stepY;
 
       ctx.save();
       // Lineas finas en cada paso (medios incluidos)
       ctx.strokeStyle = "rgba(232, 227, 55, 0.07)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      for (let x = x0; x <= x1 + 0.5; x += stepX) {
+      for (let x = startX; x <= x1 + 0.5; x += stepX) {
         const xx = Math.round(x) + 0.5;
         ctx.moveTo(xx, y0); ctx.lineTo(xx, y1);
       }
-      for (let y = y0; y <= y1 + 0.5; y += stepY) {
+      for (let y = startY; y <= y1 + 0.5; y += stepY) {
         const yy = Math.round(y) + 0.5;
         ctx.moveTo(x0, yy); ctx.lineTo(x1, yy);
       }
       ctx.stroke();
 
       // Nodos: punto medio pequeno, interseccion de celda completa mas visible.
-      for (let gx = 0, x = x0; x <= x1 + 0.5; gx++, x = x0 + gx * stepX) {
-        for (let gy = 0, y = y0; y <= y1 + 0.5; gy++, y = y0 + gy * stepY) {
+      for (let gx = 0, x = startX; x <= x1 + 0.5; gx++, x = startX + gx * stepX) {
+        for (let gy = 0, y = startY; y <= y1 + 0.5; gy++, y = startY + gy * stepY) {
           const major = (gx % 2 === 0) && (gy % 2 === 0);
           ctx.fillStyle = major ? "rgba(232, 227, 55, 0.22)" : "rgba(242, 235, 216, 0.10)";
           ctx.beginPath();
